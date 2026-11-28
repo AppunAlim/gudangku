@@ -1,0 +1,25 @@
+import { Controller, Post, Body } from '@nestjs/common';
+import { AuthService } from './auth.service.js';
+
+@Controller('auth')
+export class AuthController {
+    constructor(private authService: AuthService) {}
+
+  @Post('register')
+  register(
+    @Body('name') name: string,
+    @Body('email') email: string,
+    @Body('password') password: string,
+  ) {
+    return this.authService.register(name, email, password);
+  }
+
+  // Endpoint Login
+  @Post('login')
+  login(
+    @Body('email') email: string,
+    @Body('password') password: string,
+  ) {
+    return this.authService.login(email, password);
+  }
+}
