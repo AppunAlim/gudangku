@@ -1,132 +1,160 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# GudangKu - Aplikasi Manajemen Pergudangan
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+GudangKu adalah aplikasi berbasis web sederhana yang digunakan untuk membantu pengelolaan data barang dalam gudang. Aplikasi ini menyediakan fitur autentikasi pengguna serta pengelolaan data barang melalui operasi CRUD (Create, Read, Update, Delete).
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Teknologi yang Digunakan
 
-## Description
+### Backend
+- NestJS
+- PostgreSQL
+- Prisma ORM
+- JWT Authentication
+- Bcrypt
+- Helmet
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+### Frontend
+- React.js
+- Vite
+- Axios
+- React Router DOM
+- CSS
 
-## Project setup
+## Fitur Aplikasi
 
-```bash
-$ npm install
+1. **Register** — Membuat akun pengguna baru.
+2. **Login** — Masuk ke aplikasi menggunakan email dan password.
+3. **Dashboard** — Menampilkan ringkasan data barang, total stok, dan nilai persediaan.
+4. **Data Barang** — Menampilkan seluruh data barang.
+5. **Tambah Barang** — Menambahkan barang baru ke database.
+6. **Edit Barang** — Mengubah informasi barang.
+7. **Hapus Barang** — Menghapus data barang.
+8. **Autentikasi JWT** — Melindungi endpoint barang agar hanya dapat diakses pengguna yang memiliki token valid.
+
+## Struktur Project
+
+```text
+gudangku/
+├── src/                  # Source code backend NestJS
+├── prisma/               # Schema dan migration database
+├── test/                 # File pengujian backend
+├── frontend/
+│   ├── public/
+│   └── src/               # Source code React
+│       ├── components/
+│       ├── pages/
+│       ├── services/
+│       └── styles/
+├── package.json           # Konfigurasi backend
+├── .env                   # Konfigurasi backend (lokal)
+├── .gitignore
+└── README.md
 ```
 
-## Compile and run the project
+## Persyaratan Instalasi
+
+Pastikan perangkat sudah memiliki:
+- Node.js
+- npm
+- PostgreSQL
+
+## Cara Menjalankan Backend
+
+1. Clone repository:
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+git clone https://github.com/AppunAlim/gudangku.git
 ```
 
-## Run tests
+2. Masuk ke folder project:
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+cd gudangku
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+3. Instal dependency:
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+npm install
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+4. Buat file `.env` di root project dan sesuaikan konfigurasi database:
 
-## Observability
+```env
+DATABASE_URL="postgresql://USERNAME:PASSWORD@localhost:5432/gudangku_db?schema=public"
+JWT_SECRET="GANTI_DENGAN_SECRET_MILIK_SENDIRI"
+```
 
-In production applications, observability is essential for understanding how your system behaves, detecting issues early, and maintaining reliable performance.
-
-[NestJS Observe](https://observe.nestjs.com) automatically instruments your NestJS application, giving you deep visibility into your system with minimal setup:
-
-- **Distributed tracing:** Follow requests across services and understand how they flow through your system.
-- **Waterfall analysis:** Visualize request execution and identify slow operations, bottlenecks, and unexpected delays.
-- **Performance analysis:** Analyze application performance in real time and quickly pinpoint areas that need optimization.
-- **Metrics:** Track key application and infrastructure metrics to understand system health and performance trends.
-- **Logging:** Centralize and correlate logs with traces and other telemetry to make debugging easier.
-- **Error tracking:** Detect errors quickly and investigate their root causes with the surrounding context.
-- **SLA monitoring:** Track service-level objectives and identify when your application is approaching or exceeding defined thresholds.
-- **Alarms and alerts:** Set up alerts for critical errors, performance degradation, SLA violations, and other anomalies so your team can react quickly.
-
-To add it to this project, run this and approve the code it prints at [observe.nestjs.com/link](https://observe.nestjs.com/link) - signing up for free if you have no account:
+5. Jalankan migration database:
 
 ```bash
-$ npx @nestjs/observe link
+npx prisma migrate deploy
 ```
 
-It installs `@nestjs/observe`, wires it into `AppModule` and `main.ts`, and writes the app key and secret into `.env`, which every `nest start` script (`start`, `start:dev`, `start:debug`) then loads. In production, set `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment instead.
-
-Or do it by hand:
+6. Jalankan backend:
 
 ```bash
-$ npm install @nestjs/observe
+npm run start:dev
 ```
 
-Then follow the [setup guide](https://docs.nestjs.com/observability/sdk) - it takes a single import and an app key.
+Backend berjalan pada:
 
-The free plan needs no payment details and covers 300,000 events a month. You can also browse the [live demo](https://www.observe-demo.nestjs.com/dashboard) first - the whole dashboard over a busy service's data, with nothing to install.
+`http://localhost:3000`
 
-## Resources
+## Cara Menjalankan Frontend
 
-Check out a few resources that may come in handy when working with NestJS:
+Buka terminal baru.
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Auto-instrument your application with [NestJS Observe](https://observe.nestjs.com). Distributed tracing, metrics, and logging made easy. Error tracking and performance monitoring for your NestJS applications.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+1. Masuk ke folder frontend:
 
-## Support
+```bash
+cd gudangku/frontend
+```
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+2. Instal dependency:
 
-## Stay in touch
+```bash
+npm install
+```
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+3. Jalankan aplikasi:
 
-## License
+```bash
+npm run dev
+```
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+Frontend berjalan pada alamat yang ditampilkan oleh Vite, biasanya:
+
+`http://localhost:5173`
+
+Pastikan backend sudah berjalan sebelum menggunakan fitur aplikasi.
+
+## Endpoint API
+
+| Method | Endpoint | Keterangan |
+|---|---|---|
+| POST | `/auth/register` | Registrasi pengguna |
+| POST | `/auth/login` | Login pengguna |
+| GET | `/barang` | Melihat seluruh barang |
+| GET | `/barang/:id` | Melihat detail barang |
+| POST | `/barang` | Menambahkan barang |
+| PATCH | `/barang/:id` | Mengubah barang |
+| DELETE | `/barang/:id` | Menghapus barang |
+
+**Catatan:** Seluruh endpoint `/barang` membutuhkan JWT Access Token melalui header `Authorization: Bearer <token>`.
+
+## Keamanan Aplikasi
+
+Beberapa mekanisme keamanan yang diterapkan:
+
+- **Bcrypt:** Password pengguna di-hash sebelum disimpan ke database.
+- **JWT:** Digunakan untuk autentikasi dan melindungi endpoint privat.
+- **Helmet:** Menambahkan HTTP security headers.
+- **Prisma ORM:** Membantu mencegah SQL Injection melalui penggunaan query terparameterisasi.
+
+## Repository
+
+GitHub: https://github.com/AppunAlim/gudangku
+
+---
+
+**GudangKu** — Aplikasi Manajemen Pergudangan.
