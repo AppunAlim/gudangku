@@ -15,6 +15,9 @@ function Barang() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
+  const [deskripsi, setDeskripsi] = useState('');
+  const [aiLoading, setAiLoading] = useState(false);
+
   async function getBarang() {
     try {
       setLoading(true);
@@ -44,6 +47,37 @@ function Barang() {
     setHarga(item.harga);
     setSuccess('');
     setError('');
+  }
+
+  async function handleParseAI() {
+    setError('');
+    setSuccess('');
+
+    if (!deskripsi.trim()) {
+      setError('Masukkan deskripsi barang terlebih dahulu');
+      return;
+    }
+
+    try {
+      setAiLoading(true);
+
+      const response = await api.post('/ai/parse-barang', {
+        text: deskripsi,
+      });
+
+      setNama(response.data.nama);
+      setKategori(response.data.kategori);
+      setStok(String(response.data.stok));
+      setHarga(String(response.data.harga));
+
+      setSuccess(
+        'Data barang berhasil dibuat oleh AI. Periksa kembali sebelum menyimpan'
+      );
+    } catch (error) {
+      setError('Gagal memproses deskripsi dengan AI');
+    } finally {
+      setAiLoading(false);
+    }
   }
 
   async function handleSubmit(e) {
@@ -122,6 +156,24 @@ function Barang() {
           </p>
 
           <form onSubmit={handleSubmit}>
+            <div className="input-group">
+              <label>Deskripsi Barang (AI)</label>
+              <textarea
+                value={deskripsi}
+                onChange={(e) => setDeskripsi(e.target.value)}
+                placeholder="Contoh: Mouse wireless Logitech warna hitam, kategori elektronik, stok 15 unit, harga 150000 rupiah"
+                rows="4"
+                disabled={aiLoading}
+              />
+              <button
+                type="button"
+                className="primary-button"
+                onClick={handleParseAI}
+                disabled={aiLoading}
+              >
+                {aiLoading ? 'Memproses AI...' : 'Buat Data dengan AI'}
+              </button>
+            </div>
             <div className="form-grid">
               <div className="input-group">
                 <label>Nama Barang</label>
